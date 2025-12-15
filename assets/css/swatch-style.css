@@ -1,0 +1,1026 @@
+/* TshirtEcommerce Swatch Product Styles */
+
+.tshirt-color-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+    justify-content: left;
+    /* CSS order property can be set via admin settings */
+    /* order: value; - applied inline when configured */
+}
+
+/* Responsive gap sizing for larger swatches */
+.tshirt-color-swatches.swatch-size-xlarge,
+.tshirt-color-swatches.swatch-size-xxl,
+.tshirt-color-swatches.swatch-size-huge {
+    gap: 12px;
+}
+
+.tshirt-color-swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #ddd;
+    transition: all 0.3s ease;
+    position: relative;
+    display: inline-block;
+}
+
+/* More colors indicator */
+.tshirt-color-more {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #ddd;
+    background-color: #f5f5f5;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+    color: #666;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.tshirt-color-more:hover {
+    transform: scale(1.1);
+    border-color: #333;
+    background-color: #e0e0e0;
+    color: #333;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+}
+
+/* Hidden swatches */
+.tshirt-swatch-hidden {
+    display: none;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Smooth transition when showing hidden swatches */
+.tshirt-color-swatch:not(.tshirt-swatch-hidden) {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Size variations */
+.swatch-size-small .tshirt-color-swatch,
+.swatch-size-small .tshirt-color-more {
+    width: 20px;
+    height: 20px;
+    border-width: 2px;
+}
+
+.swatch-size-small .tshirt-color-more {
+    font-size: 8px;
+}
+
+.swatch-size-medium .tshirt-color-swatch,
+.swatch-size-medium .tshirt-color-more {
+    width: 24px;
+    height: 24px;
+    border-width: 2px;
+}
+
+.swatch-size-medium .tshirt-color-more {
+    font-size: 10px;
+}
+
+.swatch-size-large .tshirt-color-swatch,
+.swatch-size-large .tshirt-color-more {
+    width: 32px;
+    height: 32px;
+    border-width: 3px;
+}
+
+.swatch-size-large .tshirt-color-more {
+    font-size: 12px;
+}
+
+.swatch-size-xlarge .tshirt-color-swatch,
+.swatch-size-xlarge .tshirt-color-more {
+    width: 40px;
+    height: 40px;
+    border-width: 3px;
+}
+
+.swatch-size-xlarge .tshirt-color-more {
+    font-size: 14px;
+}
+
+.swatch-size-xxl .tshirt-color-swatch,
+.swatch-size-xxl .tshirt-color-more {
+    width: 48px;
+    height: 48px;
+    border-width: 4px;
+}
+
+.swatch-size-xxl .tshirt-color-more {
+    font-size: 16px;
+}
+
+.swatch-size-huge .tshirt-color-swatch,
+.swatch-size-huge .tshirt-color-more {
+    width: 56px;
+    height: 56px;
+    border-width: 4px;
+}
+
+.swatch-size-huge .tshirt-color-more {
+    font-size: 18px;
+}
+
+/* Size-specific tooltip variations */
+.swatch-size-small .tshirt-color-swatch::after {
+    font-size: 10px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+}
+
+.swatch-size-small .tshirt-color-swatch::before {
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid rgba(0, 0, 0, 0.9);
+}
+
+.swatch-size-medium .tshirt-color-swatch::after {
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
+
+.swatch-size-medium .tshirt-color-swatch::before {
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid rgba(0, 0, 0, 0.9);
+}
+
+.swatch-size-large .tshirt-color-swatch::after {
+    font-size: 14px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.swatch-size-large .tshirt-color-swatch::before {
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 8px solid rgba(0, 0, 0, 0.9);
+}
+
+.swatch-size-xlarge .tshirt-color-swatch::after {
+    font-size: 16px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.swatch-size-xlarge .tshirt-color-swatch::before {
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid rgba(0, 0, 0, 0.9);
+}
+
+.swatch-size-xxl .tshirt-color-swatch::after {
+    font-size: 18px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+}
+
+.swatch-size-xxl .tshirt-color-swatch::before {
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-top: 12px solid rgba(0, 0, 0, 0.9);
+}
+
+.swatch-size-huge .tshirt-color-swatch::after {
+    font-size: 20px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+}
+
+.swatch-size-huge .tshirt-color-swatch::before {
+    border-left: 14px solid transparent;
+    border-right: 14px solid transparent;
+    border-top: 14px solid rgba(0, 0, 0, 0.9);
+}
+
+.tshirt-color-swatch:hover {
+    transform: scale(1.1);
+    border-color: #333;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+}
+
+.tshirt-color-swatch.selected {
+    border-color: #333;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #333;
+    transform: scale(1.1);
+    position: relative;
+}
+
+/* Remove checkmark icon from selected swatches but keep hover tooltip */
+.tshirt-color-swatch.selected::after {
+    content: attr(title) !important;
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+    pointer-events: none;
+    z-index: 1000;
+    margin-bottom: 8px;
+    font-weight: 500;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Show tooltip on hover for selected swatches */
+.tshirt-color-swatch.selected:hover::after {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Light colored swatches checkmark styling removed */
+
+.tshirt-color-swatch::after {
+    content: attr(title);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+    pointer-events: none;
+    z-index: 1000;
+    margin-bottom: 8px;
+    font-weight: 500;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Arrow pointing down to the swatch */
+.tshirt-color-swatch::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid rgba(0, 0, 0, 0.9);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+    pointer-events: none;
+    z-index: 1001;
+    margin-bottom: 3px;
+}
+
+.tshirt-color-swatch:hover::after,
+.tshirt-color-swatch:hover::before {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* For very light colors, add a subtle border */
+.tshirt-color-swatch[style*="background-color: #FFFFFF"],
+.tshirt-color-swatch[style*="background-color: #ffffff"],
+.tshirt-color-swatch[style*="background-color: #FFF"],
+.tshirt-color-swatch[style*="background-color: #fff"] {
+    border-color: #ccc;
+}
+
+/* Loading state */
+.tshirt-color-swatch.loading {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.tshirt-color-swatch.loading::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    border: 2px solid #fff;
+    border-top: 2px solid transparent;
+    border-radius: 50%;
+    animation: tshirt-swatch-spin 1s linear infinite;
+}
+
+@keyframes tshirt-swatch-spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Image replacement styles */
+.image-replacement-enabled .tshirt-product-image {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin-bottom: 0.5em;
+    overflow: hidden;
+}
+
+.tshirt-replacement-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: opacity 0.3s ease;
+}
+
+/* Dual image system for front/back and hover effects */
+.tshirt-product-image .primary-image,
+.tshirt-product-image .hover-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    transition: opacity 0.3s ease;
+}
+
+.tshirt-product-image .primary-image {
+    position: relative;
+    opacity: 1;
+}
+
+.tshirt-product-image .hover-image {
+    position: absolute;
+    opacity: 0;
+}
+
+/* Hover effects for image switching */
+.tshirt-product-image:hover .primary-image {
+    opacity: 0;
+}
+
+.tshirt-product-image:hover .hover-image {
+    opacity: 1;
+}
+
+/* Loading state */
+.tshirt-replacement-image.loading {
+    opacity: 0.7;
+}
+
+/* When only one image exists, don't show hover effects */
+.tshirt-product-image:not([data-has-hover="true"]):hover .primary-image {
+    opacity: 1;
+}
+
+/* Hide WooCommerce images ONLY when replacement is active for that specific product */
+.has-tshirt-replacement .attachment-woocommerce_thumbnail:not(.tshirt-replacement-image),
+.woocommerce ul.products li.product.has-tshirt-replacement .woocommerce-loop-product__link img:not(.tshirt-replacement-image) {
+    display: none !important;
+}
+
+/* Ensure TshirtEcommerce replacement images are visible */
+.has-tshirt-replacement .tshirt-replacement-image {
+    display: block !important;
+}
+
+/* Single product page adjustments for image replacement */
+.woocommerce div.product div.images .tshirt-replacement-image {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Ensure proper styling for shop loop with image replacement */
+.image-replacement-enabled .woocommerce ul.products li.product .tshirt-product-image {
+    margin-bottom: 0.5em;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .tshirt-color-swatches {
+        gap: 6px;
+    }
+    
+    /* .tshirt-color-swatch {
+        width: 20px;
+        height: 20px;
+    } */
+    
+    /* Mobile tooltip adjustments */
+    .tshirt-color-swatch::after {
+        font-size: 10px;
+        padding: 4px 6px;
+        border-radius: 4px;
+        margin-bottom: 6px;
+    }
+    
+    .tshirt-color-swatch::before {
+        border-left: 5px solid transparent;
+        border-right: 5px solid transparent;
+        border-top: 5px solid rgba(0, 0, 0, 0.9);
+    }
+}
+
+@media (max-width: 480px) {
+    .tshirt-color-swatches {
+        gap: 12px;
+    }
+    
+    /* .tshirt-color-swatch {
+        width: 18px;
+        height: 18px;
+    } */
+    
+    /* Smaller mobile tooltip adjustments */
+    .tshirt-color-swatch::after {
+        font-size: 9px;
+        padding: 3px 5px;
+        border-radius: 3px;
+        margin-bottom: 5px;
+    }
+    
+    .tshirt-color-swatch::before {
+        border-left: 4px solid transparent;
+        border-right: 4px solid transparent;
+        border-top: 4px solid rgba(0, 0, 0, 0.9);
+    }
+}
+
+/* Integration with common WooCommerce themes */
+.woocommerce ul.products li.product .tshirt-color-swatches {
+    margin-top: 8px;
+}
+
+.woocommerce-page .tshirt-color-swatches {
+    margin: 10px 0;
+}
+
+/* Ensure swatches appear correctly in product loops */
+.products .product .tshirt-color-swatches {
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+/* Dark theme compatibility - placeholder for future enhancements */
+
+.swatch-tooltip {
+  display: none;
+}
+
+/* Color selection indicator styles */
+.tshirt-color-selection-indicator {
+    display: none;
+    pointer-events: none;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Improved selected swatch styling */
+.tshirt-color-swatch.selected {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 2px #fff, 0 0 0 4px #333;
+    }
+    50% {
+        box-shadow: 0 0 0 2px #fff, 0 0 0 6px #333;
+    }
+    100% {
+        box-shadow: 0 0 0 2px #fff, 0 0 0 4px #333;
+    }
+}
+
+/* Hook-specific positioning styles */
+
+/* Before shop loop item - at the very top */
+.woocommerce ul.products li.product .tshirt-color-swatches.hook-before-item {
+    margin: 0 0 10px 0;
+    order: -1;
+}
+
+/* Before product title */
+.woocommerce ul.products li.product .tshirt-color-swatches.hook-before-title {
+    margin: 5px 0 8px 0;
+}
+
+/* After product title (default) */
+.woocommerce ul.products li.product .tshirt-color-swatches.hook-after-title {
+    margin: 8px 0 10px 0;
+}
+
+/* After shop loop item - at the very bottom */
+.woocommerce ul.products li.product .tshirt-color-swatches.hook-after-item {
+    margin: 10px 0 0 0;
+    order: 1;
+}
+
+/* Title replacement - ensure proper spacing */
+.woocommerce ul.products li.product .woocommerce-loop-product__title + .tshirt-color-swatches {
+    margin-top: 5px;
+}
+
+/* Ensure swatches don't interfere with other elements */
+.tshirt-color-swatches {
+    clear: both;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: left;
+    z-index: 1;
+}
+
+/* Enhanced compatibility with popular themes */
+.storefront .tshirt-color-swatches,
+.astra-theme .tshirt-color-swatches,
+.oceanwp-theme .tshirt-color-swatches {
+    margin: 8px 0;
+}
+
+/* Grid layout compatibility */
+.wc-block-grid__product .tshirt-color-swatches {
+    margin: 8px 0;
+    justify-content: left;
+}
+
+/* List view compatibility */
+.woocommerce.columns-1 .tshirt-color-swatches {
+    justify-content: flex-start;
+}
+
+/* ==========================================================================
+   ELEMENTOR COMPATIBILITY
+   ========================================================================== */
+
+/* Elementor product widgets */
+.elementor-widget-woocommerce-products .tshirt-color-swatches,
+.elementor-widget-wc-products .tshirt-color-swatches,
+.elementor-widget-products .tshirt-color-swatches {
+    margin: 8px 0 12px 0;
+    justify-content: left;
+}
+
+/* Elementor product grid layouts */
+.elementor-products-grid .tshirt-color-swatches,
+.elementor-wc-products .tshirt-color-swatches {
+    margin: 6px 0 8px 0;
+    justify-content: left;
+}
+
+/* Elementor archive products  */
+.elementor-woocommerce-archive .tshirt-color-swatches {
+    margin: 8px 0;
+}
+
+/* Elementor product items */
+.elementor-product-item .tshirt-color-swatches,
+.elementor .woocommerce ul.products li.product .tshirt-color-swatches {
+    margin: 8px 0;
+    justify-content: left;
+}
+
+/* Elementor carousel products */
+.elementor-carousel-wrapper .tshirt-color-swatches {
+    margin: 6px 0;
+    justify-content: left;
+}
+
+/* Elementor slider products */
+.elementor-slick-slider .tshirt-color-swatches {
+    margin: 6px 0;
+    justify-content: left;
+}
+
+/* Ensure swatches display properly in Elementor containers */
+.elementor-container .tshirt-color-swatches,
+.elementor-section .tshirt-color-swatches,
+.elementor-column .tshirt-color-swatches {
+    display: flex !important;
+    visibility: visible !important;
+}
+
+/* Elementor responsive adjustments */
+@media (max-width: 768px) {
+    .elementor-widget-woocommerce-products .tshirt-color-swatches,
+    .elementor-widget-wc-products .tshirt-color-swatches {
+        margin: 6px 0 10px 0;
+        gap: 6px;
+    }
+    
+    /* .elementor-widget-woocommerce-products .tshirt-color-swatch,
+    .elementor-widget-wc-products .tshirt-color-swatch {
+        width: 22px;
+        height: 22px;
+    } */
+}
+
+@media (max-width: 480px) {
+    .elementor-widget-woocommerce-products .tshirt-color-swatches,
+    .elementor-widget-wc-products .tshirt-color-swatches {
+        gap: 16px;
+    }
+    
+    /* .elementor-widget-woocommerce-products .tshirt-color-swatch,
+    .elementor-widget-wc-products .tshirt-color-swatch {
+        width: 20px;
+        height: 20px;
+    } */
+}
+
+/* WooCommerce hover disable functionality when swatch is selected */
+/* Hide secondary images on hover when a swatch color is selected */
+.has-tshirt-swatch-selected img.wp-post-image-secondary {
+    display: none !important;
+}
+
+.has-tshirt-swatch-selected img.attachment-woocommerce_thumbnail.wp-post-image:hover ~ img.wp-post-image-secondary,
+.has-tshirt-swatch-selected img.attachment-woocommerce_thumbnail:hover + img.wp-post-image-secondary,
+.has-tshirt-swatch-selected:hover img.wp-post-image-secondary {
+    display: none !important;
+}
+
+/* Disable hover effects on product containers when swatch is selected */
+.has-tshirt-swatch-selected .woocommerce-loop-product__link:hover img.wp-post-image-secondary,
+.has-tshirt-swatch-selected .product-image-wrapper:hover img.wp-post-image-secondary,
+.has-tshirt-swatch-selected .attachment-woocommerce_thumbnail:hover {
+    transform: none !important;
+    opacity: 1 !important;
+}
+
+/* Additional targeting for various theme implementations */
+.has-tshirt-swatch-selected .woocommerce-LoopProduct-link:hover img.wp-post-image-secondary,
+.has-tshirt-swatch-selected .wc-block-grid__product:hover img.wp-post-image-secondary,
+.has-tshirt-swatch-selected .product:hover img.wp-post-image-secondary,
+.has-tshirt-swatch-selected .type-product:hover img.wp-post-image-secondary {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+}
+
+/* Disable hover transforms and transitions */
+.has-tshirt-swatch-selected img.attachment-woocommerce_thumbnail.wp-post-image,
+.has-tshirt-swatch-selected img.wp-post-image {
+    transition: none !important;
+}
+
+.has-tshirt-swatch-selected:hover img.attachment-woocommerce_thumbnail.wp-post-image,
+.has-tshirt-swatch-selected:hover img.wp-post-image {
+    transform: none !important;
+    filter: none !important;
+}
+
+/* Elementor compatibility */
+.elementor-widget .has-tshirt-swatch-selected img.wp-post-image-secondary,
+.elementor-container .has-tshirt-swatch-selected img.wp-post-image-secondary,
+.elementor-section .has-tshirt-swatch-selected img.wp-post-image-secondary {
+    display: none !important;
+}
+
+/* Mobile Image Hover Styles - Touch-friendly interactions for tshirtecommerce products */
+@media (hover: none), (pointer: coarse) {
+    .mobile-hover-active {
+        transform: scale(1.02);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        transition: all 0.3s ease;
+        z-index: 10;
+        position: relative;
+        border-radius: 4px;
+    }
+    
+    .mobile-enhanced {
+        filter: brightness(1.05) contrast(1.05);
+        transform: scale(1.01);
+        transition: all 0.3s ease;
+    }
+    
+    .mobile-touch-feedback {
+        background-color: rgba(0,124,186,0.08);
+        transition: background-color 0.2s ease;
+    }
+    
+    .mobile-hover-simulation {
+        background-color: rgba(0,124,186,0.03);
+        transform: translateY(-1px);
+        transition: all 0.3s ease;
+    }
+    
+    .mobile-highlighted {
+        transform: scale(1.15);
+        box-shadow: 0 2px 12px rgba(0,124,186,0.4);
+        border-color: #007cba !important;
+        z-index: 15;
+        transition: all 0.4s ease;
+    }
+    
+    /* Enhanced visual feedback for tshirtecommerce product images on mobile */
+    .tshirt-color-swatches + * img.attachment-woocommerce_thumbnail,
+    .woocommerce-loop-product__link img {
+        transition: transform 0.3s ease, filter 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .mobile-hover-active img.attachment-woocommerce_thumbnail,
+    .mobile-hover-active .woocommerce-loop-product__link img {
+        transform: scale(1.03);
+        filter: brightness(1.1);
+        box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+    
+    /* Touch-friendly sizing for mobile interactions */
+    .tshirt-color-swatches {
+        min-height: 44px;
+        padding: 8px 0;
+        position: relative;
+    }
+    
+    /* Visual indicator for mobile-interactive products */
+    .mobile-hover-active::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        border: 2px solid rgba(0,124,186,0.3);
+        border-radius: 6px;
+        pointer-events: none;
+        animation: mobilePulse 1.5s ease-out;
+        z-index: 5;
+    }
+    
+    @keyframes mobilePulse {
+        0% {
+            border-color: rgba(0,124,186,0.6);
+            transform: scale(0.95);
+        }
+        50% {
+            border-color: rgba(0,124,186,0.3);
+            transform: scale(1.01);
+        }
+        100% {
+            border-color: rgba(0,124,186,0.1);
+            transform: scale(1);
+        }
+    }
+    
+    /* Improved touch target for product images */
+    .tshirt-color-swatches + * a.woocommerce-loop-product__link,
+    .woocommerce-loop-product__link {
+        display: block;
+        position: relative;
+        min-height: 44px;
+        padding: 4px;
+        border-radius: 4px;
+        transition: background-color 0.2s ease;
+    }
+    
+    .mobile-hover-active .woocommerce-loop-product__link {
+        background-color: rgba(0,124,186,0.05);
+    }
+    
+    /* Active state feedback for touches */
+    .tshirt-color-swatches:active,
+    .woocommerce-loop-product__link:active {
+        background-color: rgba(0,0,0,0.05);
+        transform: scale(0.98);
+        transition: all 0.1s ease;
+    }
+    
+    /* Touch active state for images */
+    .mobile-touch-active {
+        opacity: 0.8;
+        transform: scale(0.98);
+        transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    
+    /* Mobile image switching states */
+    .mobile-image-switching {
+        opacity: 0.6;
+        transform: scale(0.96);
+        transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    
+    .mobile-image-switched {
+        border: 2px solid #007cba;
+        box-shadow: 0 4px 12px rgba(0,124,186,0.3);
+        border-radius: 4px;
+    }
+    
+    /* Image state indicator */
+    .mobile-image-state-indicator {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        background: rgba(0,124,186,0.9);
+        color: white;
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 11px;
+        font-weight: 500;
+        z-index: 20;
+        pointer-events: none;
+        animation: slideInLeft 0.3s ease-out;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    
+    @keyframes slideInLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    /* Enhanced loading state for image switching */
+    .mobile-image-switching::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 20px;
+        height: 20px;
+        margin: -10px 0 0 -10px;
+        border: 2px solid #007cba;
+        border-top: 2px solid transparent;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        z-index: 10;
+    }
+    
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    .wpbf-is-mobile .elementor-products-grid.elementor-wc-products.elementor-widget.elementor-widget-woocommerce-products {
+        height: auto;
+        display: flex;
+        width: 100%;
+    }
+    .wpbf-is-mobile .elementor-products-grid.elementor-wc-products.elementor-widget.elementor-widget-woocommerce-products .elementor-widget-container {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+  .swatch-size-medium.tshirt-color-swatches {
+    gap: 7px;
+  }
+}
+
+/* Multi-color swatch - keep same size as single color swatches */
+.tshirt-color-swatch.tshirt-multi-color {
+    display: flex;
+    /* overflow: hidden; */
+    position: relative;
+}
+
+/* Color segments inside multi-color swatch */
+.tshirt-color-swatch .color-segment {
+    flex: 1;
+    height: 100%;
+    pointer-events: none; /* Allow hover events to pass through to parent */
+}
+
+/* First segment - rounded left only */
+.tshirt-color-swatch .color-segment:first-child {
+    border-radius: 14px 0 0 14px;
+}
+
+/* Last segment - rounded right only */
+.tshirt-color-swatch .color-segment:last-child {
+    border-radius: 0 14px 14px 0;
+}
+
+/* If only one segment, make it fully round */
+.tshirt-color-swatch .color-segment:only-child {
+    border-radius: 14px;
+}
+
+/* Middle segments - no left/right radius */
+.tshirt-color-swatch .color-segment:not(:first-child):not(:last-child) {
+    border-radius: 0;
+}
+
+/* Tooltip styles - use data-title instead of title attribute */
+.tshirt-color-swatch[data-title]::before {
+    content: attr(data-title);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 8px;
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+}
+
+.tshirt-color-swatch[data-title]::after {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 2px;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid rgba(0, 0, 0, 0.8);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+}
+
+.tshirt-color-swatch[data-title]:hover::before,
+.tshirt-color-swatch[data-title]:hover::after {
+    opacity: 1;
+}
+
+/* Maintain size consistency for all swatch sizes */
+.swatch-size-small .tshirt-color-swatch .color-segment:first-child {
+    border-radius: 11px 0 0 11px;
+}
+
+.swatch-size-small .tshirt-color-swatch .color-segment:last-child {
+    border-radius: 0 11px 11px 0;
+}
+
+.swatch-size-small .tshirt-color-swatch .color-segment:only-child {
+    border-radius: 11px;
+}
+
+.swatch-size-large .tshirt-color-swatch .color-segment:first-child {
+    border-radius: 18px 0 0 18px;
+}
+
+.swatch-size-large .tshirt-color-swatch .color-segment:last-child {
+    border-radius: 0 18px 18px 0;
+}
+
+.swatch-size-large .tshirt-color-swatch .color-segment:only-child {
+    border-radius: 18px;
+}
+
+* Tooltip styles */
+.tshirt-swatch-tooltip {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.tshirt-swatch-tooltip.show {
+    opacity: 1;
+}
+
+.tshirt-swatch-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: rgba(0, 0, 0, 0.85);
+}
